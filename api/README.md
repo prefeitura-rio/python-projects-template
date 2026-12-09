@@ -36,9 +36,9 @@ tests/
 └── test_health.py   # Health endpoint tests
 ```
 
-The source code lives under `src/api/` (the "src layout"). This prevents
-Python from accidentally importing from the project root rather than the
-installed package, which avoids subtle import bugs during testing.
+The source code lives under `src/api/` before bootstrap (the "src layout").
+This prevents Python from accidentally importing from the project root rather
+than the installed package, which avoids subtle import bugs during testing.
 
 ## How to use
 
@@ -63,6 +63,8 @@ devenv tasks run app:lint:check
 devenv tasks run app:format:check
 ```
 
+To start the renamed API, follow [Running locally](#running-locally).
+
 ## Running quality checks locally
 
 devenv tasks wrap the same tools CI uses. Run them with `devenv tasks run`:
@@ -79,12 +81,23 @@ devenv tasks run app:test              # pytest
 
 ## Running locally
 
+After bootstrap, use the exact name shown on the `Python package:` line.
+For example, the project name `qa-rio-api` creates `src/qa_rio_api/`. From
+the project root, run:
+
+```bash
+uv run --frozen uvicorn qa_rio_api.main:app --app-dir src --reload
+```
+
+If you have not run bootstrap, the module is still `api.main`:
+
 ```bash
 uv run --frozen uvicorn api.main:app --app-dir src --reload
 ```
 
-The project is not installed as a package, so `--app-dir src` is required for
-uvicorn to import `api` from `src/`.
+Keep `--app-dir src` in both commands: the project is not installed as a
+package, so Uvicorn needs `src/` on the import path. After bootstrap, use the
+same package name in the paths and imports shown elsewhere in this README.
 
 The API is now available at `http://localhost:8000`. Swagger UI is at
 `http://localhost:8000/docs`.
