@@ -28,7 +28,8 @@ uv run --frozen pytest --cov=src --cov-report=term-missing   # as CI runs it (ap
 ```bash
 uv run --frozen ruff format --check .                  # app:format
 uv run --frozen ruff check .                           # app:lint
-uv run --frozen basedpyright                           # app:lint (type check)
+uv run --frozen complexipy .                           # app:lint (complexity, max 15)
+uv run --frozen basedpyright                           # app:typecheck
 ast-grep scan --config .quality-gate/sgconfig.yaml     # app:strlint
 ```
 
@@ -37,8 +38,6 @@ To apply fixes: `uv run --frozen ruff format .` and
 
 `ast-grep` is installed by devenv, not by uv. Outside devenv, run
 `uvx --from ast-grep-cli ast-grep scan --config .quality-gate/sgconfig.yaml`.
-
-`app:typecheck` is a no-op for Python: type checking is done by basedpyright.
 
 ## Build
 

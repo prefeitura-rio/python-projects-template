@@ -23,7 +23,8 @@ the other:
 | Dev environment | devenv (Nix-based, reproducible) |
 | Git hooks | `ripsecrets` + `no-commit-to-branch` + format/lint/strlint (pre-commit) + typecheck/test (pre-push) |
 | Formatting | ruff format |
-| Linting | ruff check + basedpyright |
+| Linting | ruff check + complexipy |
+| Type checking | basedpyright |
 | Structural linting | ast-grep (org-wide rules via `quality-gate`) |
 | Tests | pytest + pytest-cov |
 | CI | GitHub Actions → `prefeitura-rio/actions/quality-gate@master` |
@@ -43,9 +44,19 @@ The four checks run in parallel. `test` runs only after all four pass. This
 keeps feedback fast: a formatting error does not block linting, and tests only
 run on code that has already passed static analysis.
 
-The `typecheck` job is a no-op for Python — basedpyright runs inside the
-`lint` job. The job is kept in the workflow to maintain a consistent five-job
-matrix across all language templates.
+Each job runs these tools, and the devenv task of the same name (`app:<job>`)
+runs the same ones locally:
+
+| Job | Runs |
+|---|---|
+| `format` | ruff format (check only) |
+| `lint` | ruff check, complexipy (cognitive complexity, at most 15 per function) |
+| `strlint` | ast-grep |
+| `typecheck` | basedpyright |
+| `test` | pytest with coverage |
+
+The git hooks run the same tasks: `format`, `lint` and `strlint` before each
+commit, `typecheck` and `test` before each push.
 
 The `api/` template additionally ships `.github/workflows/sast.yaml` — security
 scanning (opengrep, grype/SBOM, checkov, SonarQube) via the org reusable
