@@ -20,6 +20,9 @@ htmlcov/
 # Ruff cache
 .ruff_cache/
 
+# complexipy cache
+.complexipy_cache/
+
 # Basedpyright (only if auto-generated; commit if manually configured)
 pyrightconfig.json
 

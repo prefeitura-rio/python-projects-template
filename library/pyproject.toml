@@ -18,6 +18,8 @@ dev = [
     "pytest-cov>=6.0",
     "ruff>=0.9",
     "basedpyright>=1.22",
+    # Pinned to the version the CI quality gate runs in app:lint.
+    "complexipy==7.0.1",
 ]
 
 [tool.ruff]
