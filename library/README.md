@@ -14,7 +14,8 @@ building.
 | Dev environment | devenv (Nix-based, reproducible) |
 | Git hooks | `ripsecrets` + `no-commit-to-branch` + format/lint/strlint (pre-commit) + typecheck/test (pre-push) |
 | Formatting | ruff format |
-| Linting | ruff check + basedpyright |
+| Linting | ruff check + complexipy |
+| Type checking | basedpyright |
 | Tests | pytest + pytest-cov |
 | CI | GitHub Actions → `prefeitura-rio/actions/quality-gate@master` |
 
@@ -58,15 +59,16 @@ devenv tasks run app:format:check
 
 ## Running quality checks locally
 
-devenv tasks wrap the same tools CI uses. Run them with `devenv tasks run`:
+Each devenv task runs the same tools as the CI job of the same name. Run them
+with `devenv tasks run`:
 
 ```bash
 devenv tasks run app:format           # ruff format .
 devenv tasks run app:format:check     # ruff format --check .
-devenv tasks run app:lint             # ruff check --fix + basedpyright
-devenv tasks run app:lint:check       # ruff check + basedpyright
+devenv tasks run app:lint             # ruff check --fix + complexipy
+devenv tasks run app:lint:check       # ruff check + complexipy
 devenv tasks run app:strlint           # ast-grep scan
-devenv tasks run app:typecheck         # no-op (covered by app:lint)
+devenv tasks run app:typecheck         # basedpyright
 devenv tasks run app:test              # pytest
 ```
 
@@ -112,5 +114,10 @@ typecheck┘
 ```
 
 `format`, `lint`, `strlint`, and `typecheck` run in parallel. `test` runs
-only after all four pass. The `typecheck` job is a no-op for Python — type
-checking is handled by basedpyright inside the `lint` job.
+only after all four pass. `format` runs ruff format, `lint` runs ruff check and
+complexipy, `strlint` runs ast-grep, `typecheck` runs basedpyright and `test`
+runs pytest with coverage.
+
+`complexipy` fails a function whose cognitive complexity is above 15. The git
+hooks run the same tasks: `format`, `lint` and `strlint` before each commit,
+`typecheck` and `test` before each push.

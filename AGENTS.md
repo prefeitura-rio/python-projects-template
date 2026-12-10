@@ -21,7 +21,9 @@ The root workflow `.github/workflows/quality-gate.yaml` runs on pull requests
 and pushes to `main`. It calls `prefeitura-rio/actions/quality-gate@master`
 for both templates in a matrix (`working-directory: api` and `library`):
 
-- `<template> / app:format`, `app:lint`, `app:strlint`, `app:typecheck` in parallel;
+- `<template> / app:format`, `app:lint`, `app:strlint`, `app:typecheck` in parallel
+  (`app:format` is ruff format, `app:lint` is ruff check plus complexipy,
+  `app:strlint` is ast-grep and `app:typecheck` is basedpyright);
 - `<template> / app:test` after all of them pass.
 
 The workflows under `api/.github/workflows/` and `library/.github/workflows/`

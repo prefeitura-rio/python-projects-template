@@ -32,11 +32,11 @@
     };
 
     "app:lint" = {
-      exec = "uv run ruff check --fix . && uv run basedpyright";
+      exec = "uv run ruff check --fix . && uv run complexipy .";
     };
 
     "app:lint:check" = {
-      exec = "uv run ruff check . && uv run basedpyright";
+      exec = "uv run ruff check . && uv run complexipy .";
     };
 
     "app:strlint" = {
@@ -48,7 +48,7 @@
     };
 
     "app:typecheck" = {
-      exec = "echo 'Python: type checking is covered by basedpyright in app:lint'";
+      exec = "uv run basedpyright";
     };
 
     "app:test" = {
